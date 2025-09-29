@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: auto;  /* ✅ Ahora permite scroll */
+  background: url("https://i.pinimg.com/1200x/ee/e7/66/eee766710165506c9e4600e51bb704ca.jpg") no-repeat center center;
+  background-size: cover;
+  font-family: "Lucida Handwriting", cursive;
+  height: 200vh; /* 🔥 hace el fondo más alto (el doble de la pantalla) */
+  width: 200vw;  /* 🔥 hace el fondo más ancho (el doble de la pantalla) */
+}
+
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.falling {
+  position: absolute;
+  top: -10vh;
+  font-size: 4vw; /* Más grande y responsivo */
+  min-font-size: 18px;
+  max-font-size: 40px;
+  color: #fff;
+  font-weight: bold;
+  animation: fallZoom linear forwards;
+  white-space: nowrap;
+  opacity: 0;
+  
+  /* 🎇 Efecto NEÓN */
+  text-shadow: 
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff,
+    0 0 80px #ff00ff;
+}
+
+.falling img {
+  width: 12vw;
+  max-width: 90px;
+  min-width: 50px;
+  height: auto;
+  border-radius: 0.8em;
+  box-shadow: 0 0 1em #fff;
+}
+
+/* Animación de caída + zoom + desvanecer */
+@keyframes fallZoom {
+  0% {
+    transform: translateY(-10vh) scale(0.6);
+    opacity: 0.4;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(70vh) scale(1.8);
+  }
+  100% {
+    transform: translateY(110vh) scale(2.5);
+    opacity: 0;
+  }
+}
